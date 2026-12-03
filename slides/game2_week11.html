@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第11回 構想発表・総合制作①</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; background: #111; color: #fff; height: 100vh; overflow: hidden; user-select: none; }
+#slideshow { width: 100vw; height: 100vh; position: relative; }
+.slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 4rem 6rem; opacity: 0; pointer-events: none; transition: opacity 0.35s ease; text-align: center; }
+.slide.active { opacity: 1; pointer-events: auto; }
+.slide h1 { font-size: 2.8rem; font-weight: bold; line-height: 1.3; margin-bottom: 0.6rem; }
+.slide h2 { font-size: 2rem; font-weight: bold; margin-bottom: 1.2rem; line-height: 1.3; }
+.slide h3 { font-size: 1.3rem; font-weight: bold; margin-bottom: 0.8rem; opacity: 0.8; }
+.slide p { font-size: 1.1rem; line-height: 1.8; max-width: 760px; }
+.slide ul { list-style: none; text-align: left; max-width: 760px; width: 100%; }
+.slide ul li { font-size: 1.05rem; line-height: 1.7; padding: 0.35rem 0 0.35rem 1.6rem; position: relative; }
+.slide ul li::before { content: "▶"; position: absolute; left: 0; font-size: 0.7rem; top: 0.6rem; opacity: 0.6; }
+.slide a { color: #8fe0a0; }
+.theme-title { background: linear-gradient(135deg, #0f2027, #1b3a2a, #1e4d38); }
+.theme-title::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 30%, rgba(100,220,140,0.15) 0%, transparent 60%); pointer-events: none; }
+.theme-section { background: linear-gradient(135deg, #1b4d2e, #2e7d32); }
+.theme-content { background: linear-gradient(160deg, #1a1a2e, #16213e); text-align: left; align-items: flex-start; }
+.theme-final { background: linear-gradient(135deg, #0f2a1a, #1b5e20, #0f2a1a); }
+.tag { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); border-radius: 20px; padding: 0.25rem 0.9rem; font-size: 0.85rem; margin-bottom: 1rem; letter-spacing: 0.05em; }
+.tag.blue { background: rgba(26,107,191,0.4); border-color: rgba(100,180,255,0.5); }
+.tag.orange { background: rgba(230,81,0,0.4); border-color: rgba(255,160,80,0.5); }
+.tag.green { background: rgba(46,125,50,0.4); border-color: rgba(100,200,100,0.5); }
+.tag.purple { background: rgba(100,50,150,0.4); border-color: rgba(180,130,255,0.5); }
+.divider { width: 60px; height: 3px; background: rgba(100,200,120,0.7); border-radius: 2px; margin: 1rem 0 1.5rem; }
+.divider.left { margin-left: 0; }
+.highlight-box { background: rgba(46,125,50,0.18); border: 1px solid rgba(100,200,120,0.4); border-radius: 10px; padding: 1.2rem 1.8rem; max-width: 760px; width: 100%; margin-top: 0.8rem; }
+.highlight-box p { font-size: 1rem; opacity: 0.9; max-width: none; }
+.highlight-box.wide { max-width: 900px; }
+.warn-box { background: rgba(230,81,0,0.15); border: 1px solid rgba(255,160,80,0.4); border-radius: 10px; padding: 1rem 1.5rem; max-width: 900px; width: 100%; margin-top: 0.8rem; font-size: 0.95rem; line-height: 1.6; }
+.steps { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 0.7rem; margin-top: 0.5rem; }
+.steps.wide { max-width: 900px; }
+.steps.compact { gap: 0.5rem; }
+.step { display: flex; align-items: flex-start; gap: 1rem; background: rgba(255,255,255,0.06); border-radius: 8px; padding: 0.8rem 1.2rem; }
+.steps.compact .step { padding: 0.55rem 0.9rem; gap: 0.8rem; }
+.step-num { min-width: 1.8rem; height: 1.8rem; background: #2e7d32; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: bold; flex-shrink: 0; }
+.step-body { font-size: 0.95rem; line-height: 1.6; }
+.steps.compact .step-body { font-size: 0.88rem; line-height: 1.5; }
+.step-body > strong:first-child { display: block; font-size: 1rem; margin-bottom: 0.1rem; }
+.steps.compact .step-body > strong:first-child { font-size: 0.95rem; }
+.step-body > strong:only-child { margin-bottom: 0; }
+.step-body code, .slide li code, .key-table code, .highlight-box code, .warn-box code, .slide p code, .col-card code, .rm code { background: rgba(255,255,255,0.1); padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 0.9em; font-family: "SF Mono", "Menlo", "Consolas", monospace; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; max-width: 900px; width: 100%; margin-top: 0.8rem; }
+.col-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 1rem 1.2rem; }
+.col-card h3 { font-size: 1rem; margin-bottom: 0.5rem; color: #8fe0a0; opacity: 1; }
+.col-card p, .col-card li { font-size: 0.92rem; }
+.col-card p { line-height: 1.6; max-width: none; }
+.col-card ul li { padding: 0.2rem 0 0.2rem 1.3rem; line-height: 1.55; }
+.col-card ul li::before { top: 0.45rem; }
+.key-table { width: 100%; max-width: 900px; border-collapse: collapse; margin-top: 0.5rem; }
+.key-table th, .key-table td { padding: 0.55rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: left; font-size: 0.95rem; vertical-align: top; }
+.key-table th { font-size: 0.8rem; opacity: 0.6; font-weight: normal; }
+.key-table td.k { font-weight: bold; color: #8fe0a0; white-space: nowrap; }
+.key-table.wrap td.k { white-space: normal; min-width: 11rem; }
+.key-table.compact th, .key-table.compact td { padding: 0.42rem 0.9rem; font-size: 0.92rem; }
+.key-table.tight th, .key-table.tight td { padding: 0.3rem 0.8rem; font-size: 0.88rem; }
+.flow { display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; max-width: 900px; margin-top: 1rem; }
+.flow-box { flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 1.1rem 1rem; text-align: center; }
+.flow-box.now { background: rgba(46,125,50,0.3); border-color: rgba(143,224,160,0.7); }
+.flow-box.opt { background: rgba(100,50,150,0.18); border-color: rgba(180,130,255,0.5); }
+.flow-box strong { display: block; font-size: 1.15rem; margin-bottom: 0.2rem; }
+.flow-box span { font-size: 0.9rem; opacity: 0.75; }
+.flow-box .lvl { display: block; font-size: 0.75rem; letter-spacing: 0.08em; opacity: 0.9; margin-bottom: 0.4rem; color: #8fe0a0; }
+.flow-box.opt .lvl { color: #cdb2ff; }
+.flow-arrow { font-size: 1.6rem; opacity: 0.5; }
+.muted { opacity: 0.6; }
+.slide .small-note { font-size: 0.9rem; line-height: 1.6; opacity: 0.7; margin-top: 0.6rem; max-width: 1000px; }
+.slide p.lead { font-size: 1.1rem; line-height: 1.7; max-width: 1000px; }
+/* ── 図・動画 ───────────────────────── */
+.fig { width: 100%; max-width: 1060px; max-height: 50vh; margin-top: 0.5rem; display: block; }
+.guide { display: grid; grid-template-columns: 0.95fr 1.3fr; gap: 1.2rem; align-items: center; width: 100%; max-width: 1200px; margin-top: 0.2rem; }
+.guide.even { grid-template-columns: 1.1fr 1fr; }
+.guide .steps { max-width: none; margin-top: 0; }
+.guide .fig { max-height: 60vh; margin-top: 0; }
+.guide > div, .guide > figure { min-width: 0; }
+.video-one { width: 100%; max-width: min(1000px, calc((100vh - 19rem) * 1.7778)); margin-top: 0.3rem; }
+.video-wrap { position: relative; width: 100%; padding-top: 56.25%; border-radius: 8px; overflow: hidden; background: #000; }
+.video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.slide p.video-cap { font-size: 0.85rem; line-height: 1.5; margin-top: 0.55rem; opacity: 0.9; max-width: 1000px; }
+/* 全体の流れ */
+.roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; width: 100%; max-width: 1000px; margin-top: 0.4rem; }
+.roadmap.cols4 { grid-template-columns: repeat(4, 1fr); max-width: 1140px; }
+.roadmap.cols5 { grid-template-columns: repeat(5, 1fr); max-width: 1200px; }
+.rm { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); border-left: 4px solid #8fe0a0; border-radius: 10px; padding: 0.75rem 0.9rem; position: relative; }
+.rm.opt { border-left-color: #b482ff; }
+.rm.done { opacity: 0.55; border-left-color: #5b6b8c; }
+.rm.today { background: rgba(46,125,50,0.2); border-color: rgba(143,224,160,0.45); border-left-color: #8fe0a0; }
+.rm .no { font-size: 1.4rem; font-weight: bold; line-height: 1; }
+.rm strong { display: block; font-size: 1rem; margin: 0.35rem 0 0.15rem; }
+.rm span { font-size: 0.85rem; opacity: 0.75; line-height: 1.4; display: block; }
+.rm .ok, .rm .later { position: absolute; top: 0.6rem; right: 0.7rem; font-size: 0.7rem; border-radius: 10px; padding: 0.05rem 0.5rem; opacity: 1; display: inline; }
+.rm .ok { background: rgba(46,125,50,0.45); border: 1px solid rgba(143,224,160,0.6); }
+.rm .later { background: rgba(100,50,150,0.45); border: 1px solid rgba(180,130,255,0.6); }
+/* チームの色（MV ＝ オレンジ、インタラクティブ ＝ 青）。第10回と同じ */
+.col-card.mv { background: rgba(230,81,0,0.14); border-color: rgba(255,160,80,0.6); }
+.col-card.mv h3 { color: #ffb380; }
+.col-card.ia { background: rgba(26,107,191,0.2); border-color: rgba(100,180,255,0.6); }
+.col-card.ia h3 { color: #8ec5ff; }
+.col-card .kind { display: block; font-size: 1.3rem; font-weight: bold; line-height: 1.3; margin-bottom: 0.35rem; }
+.key-table th.mv, .key-table td.mv { color: #ffb380; opacity: 1; }
+.key-table th.ia, .key-table td.ia { color: #8ec5ff; opacity: 1; }
+.key-table th.mv, .key-table th.ia { font-size: 0.88rem; font-weight: bold; }
+.fill { display: inline-block; border-bottom: 1px dashed rgba(255,255,255,0.55); padding: 0 0.3rem; color: #ffd166; }
+/* 埋め込みで再生できない動画は、YouTube へのリンクにする */
+.slide a.yt-link { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.3rem; min-height: 12rem; padding: 1.2rem; text-align: center; text-decoration: none; color: #fff; background: #000; border: 1px solid rgba(255,255,255,0.25); border-radius: 8px; transition: background 0.2s; }
+.slide a.yt-link:hover { background: #1c1c1c; }
+.yt-link .play { width: 4.2rem; height: 3rem; border-radius: 0.8rem; background: #ff0033; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 0.4rem; }
+.yt-link strong { font-size: 1.2rem; }
+.yt-link span { font-size: 0.88rem; }
+/* 縦長の動画（9:16） */
+.video-tall { width: min(100%, calc(50vh * 0.5625)); margin: 0 auto; }
+.video-tall .video-wrap { padding-top: 177.78%; }
+#nav { position: fixed; bottom: 1.5rem; right: 2rem; display: flex; align-items: center; gap: 0.8rem; z-index: 100; pointer-events: auto; touch-action: manipulation; }
+#nav button { width: 2.4rem; height: 2.4rem; border-radius: 50%; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff; font-size: 1rem; cursor: pointer; transition: background 0.2s; backdrop-filter: blur(4px); pointer-events: auto; touch-action: manipulation; }
+#nav button:hover { background: rgba(255,255,255,0.25); }
+#nav button:disabled { opacity: 0.25; cursor: default; }
+#slide-counter { font-size: 0.8rem; opacity: 0.5; min-width: 4rem; text-align: center; }
+#progress { position: fixed; bottom: 0; left: 0; height: 3px; background: #2e7d32; transition: width 0.35s ease; z-index: 100; }
+@media (max-width: 900px) {
+  .two-col, .guide { grid-template-columns: 1fr; }
+  .roadmap, .roadmap.cols4, .roadmap.cols5 { grid-template-columns: repeat(2, 1fr); }
+  .flow { flex-direction: column; } .flow-arrow { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+<div id="slideshow">
+
+  <!-- 1. タイトル -->
+  <div class="slide theme-title active">
+    <div class="tag">名古屋音楽大学 ／ 2026年度 秋学期</div>
+    <h1>ゲーム2</h1>
+    <div class="divider"></div>
+    <h3>第11回 構想発表・総合制作①</h3>
+    <p class="muted" style="margin-top:2rem;">チーム制作 ― 「場所 × 音」</p>
+  </div>
+
+  <!-- 2. 今日の流れ -->
+  <div class="slide theme-content">
+    <div class="tag green">今日の流れ</div>
+    <h2>構想を発表して、作りはじめる</h2>
+    <div class="roadmap cols4">
+      <div class="rm"><div class="no">①</div><strong>チームで相談</strong><span>最初の 30 分。<br>構想と発表の準備</span></div>
+      <div class="rm"><div class="no">②</div><strong>構想発表</strong><span>パワーポイントで、<br>各チーム 5 分</span></div>
+      <div class="rm"><div class="no">③</div><strong>制作</strong><span>分担して、<br>最初の試作を作りはじめる</span></div>
+      <div class="rm"><div class="no">④</div><strong>進捗メモ</strong><span>授業の終わりに提出<br>（チームで 1 通）</span></div>
+    </div>
+    <div class="flow" style="max-width:1140px; margin-top:1.2rem;">
+      <div class="flow-box"><span class="lvl">今日の最小ライン</span><strong>構想を<br>発表する</strong><span>チームで相談してから、各チーム 5 分</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box now"><span class="lvl">今日のゴール</span><strong>最初の試作を<br>始める</strong><span>何から作るかを決めて、手を動かす</span></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box opt"><span class="lvl">できたチームから</span><strong>最初の試作を<br>動かす</strong><span>次回（第12回）の目標を、先に進める</span></div>
+    </div>
+    <p class="small-note">構想のパワーポイント（第10回の課題）は、発表の前に提出する。今日の課題の提出は、授業の終わりの「進捗メモ」だけ</p>
+  </div>
+
+  <!-- 3. 最初の 30 分：チームごとに相談する -->
+  <div class="slide theme-content">
+    <div class="tag blue">はじめに</div>
+    <h2>最初の 30 分 ― チームごとに相談する</h2>
+    <p class="lead" style="margin-bottom:0.3rem;">発表の前に、チームで集まって相談する。たとえば、次のようなこと</p>
+    <div class="steps wide">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>構想を確かめる</strong>「なぜ、その場所か」「その場所がどう変わるか」を、チームの言葉で言えるか</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>パワーポイントを確かめる</strong>5 枚くらい。足りないところを足す（絵コンテ または 体験の流れ、最初に作るもの）</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><strong>発表の準備をする</strong>だれが、どこを話すか。5 分に収まるか</div></div>
+    </div>
+    <div class="highlight-box wide">
+      <p>決まっていないところは、ここで話して決める。相談したいときは、先生を呼ぶ</p>
+    </div>
+  </div>
+
+  <!-- 4. 構想発表：話すこと（第10回の「次回」のページと同じ内容） -->
+  <div class="slide theme-content">
+    <div class="tag purple">構想発表</div>
+    <h2>構想発表 ― 各チーム 5 分</h2>
+    <p class="lead" style="margin-bottom:0.2rem;">パワーポイントを映して、次のことを話す</p>
+    <ul style="max-width:1000px;">
+      <li><strong>作品名</strong>と<strong>ひとこと</strong></li>
+      <li><strong>場所</strong>と<strong>ねらい</strong>：なぜそこか・その場所がどう変わるか</li>
+      <li><strong>出てくるモノと音</strong></li>
+      <li><strong>絵コンテ</strong>または<strong>体験の流れ</strong></li>
+      <li><strong>最初に作るもの</strong>：まず何を動かすか</li>
+    </ul>
+    <div class="highlight-box wide" style="max-width:1000px;">
+      <p><strong>必ず話すこと</strong>：なぜ、その場所か ／ その場所がどう変わって見えるか・聞こえるか<br>完成した構想でなくて OK。決まっていないところは「考え中」と言ってよい</p>
+    </div>
+  </div>
+
+  <!-- 5. 発表の進め方 -->
+  <div class="slide theme-content">
+    <div class="tag purple">構想発表</div>
+    <h2>発表の進め方</h2>
+    <div class="steps wide">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong>パワーポイントを提出する</strong>発表の前に、チームで 1 つ（第10回の課題）</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong>映して、発表する（5 分）</strong>前のページの内容を、パワーポイントの順に話す</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><strong>交代して、もう 1 つのチームが発表する</strong></div></div>
+    </div>
+  </div>
+
+  <!-- 6. 分担して作る（役割の名前と中身は、第10回・ゲーム1 と同じ 4 つ） -->
+  <div class="slide theme-content">
+    <div class="tag green">発表のあと</div>
+    <h2>分担して、作りはじめる</h2>
+    <div class="roadmap cols4">
+      <div class="rm"><div class="no" style="font-size:1.15rem;">サウンド</div><strong>曲・効果音</strong></div>
+      <div class="rm"><div class="no" style="font-size:1.15rem;">プログラム</div><strong>Unity（AR）</strong></div>
+      <div class="rm"><div class="no" style="font-size:1.15rem;">ビジュアル</div><strong>モデル・映像</strong></div>
+      <div class="rm"><div class="no" style="font-size:1.15rem;">企画／発表</div><strong>構想・パワーポイント</strong></div>
+    </div>
+    <div class="highlight-box wide" style="max-width:1140px;">
+      <p><strong>進め方は、各チームの自由</strong>。詰まったら・相談したいときは、いつでも先生を呼ぶ</p>
+    </div>
+  </div>
+
+  <!-- 7. やり方を忘れたら：どの回のスライドを見るか -->
+  <div class="slide theme-content">
+    <div class="tag orange">やり方を忘れたら</div>
+    <h2>どの回のスライドを見るか</h2>
+    <table class="key-table wrap tight" style="max-width:1100px;">
+      <tr><th>やりたいこと</th><th>見る回</th><th>キーワード</th></tr>
+      <tr><td class="k">Blender のモデルを AR に出す</td><td style="white-space:nowrap;">第9回</td><td>FBX・Scale Factor・Extract Materials・Prefab</td></tr>
+      <tr><td class="k">音を付ける・立体音響にする</td><td style="white-space:nowrap;">第4・5回</td><td>AudioSource・Spatial Blend</td></tr>
+      <tr><td class="k">タップで鳴らす</td><td style="white-space:nowrap;">第5回</td><td>TapSound・Box Collider</td></tr>
+      <tr><td class="k">モノを動かす</td><td style="white-space:nowrap;">第4・5回</td><td>OrbitSound（回す）・SwingSound（往復）</td></tr>
+      <tr><td class="k">現実のモノをスキャンする</td><td style="white-space:nowrap;">第4回</td><td>Scaniverse・Extract Textures</td></tr>
+      <tr><td class="k">Blender で形を作る・色を付ける</td><td style="white-space:nowrap;">第6〜8回</td><td>編集モード・モディファイア・マテリアル（早見表の PDF）</td></tr>
+      <tr><td class="k">スマホに書き出す</td><td style="white-space:nowrap;">第2・4・9回</td><td>手順書の PDF（第2回）・Scenes In Build（第4回）・書き出し直す（第9回）</td></tr>
+      <tr><td class="k">動画に撮る</td><td style="white-space:nowrap;">第4・5回</td><td>Mac の画面録画（Cmd + Shift + 5。マイクをオン）／スマホの画面収録</td></tr>
+    </table>
+    <p class="small-note">授業ページの各回に、スライド・動画・早見表がある</p>
+  </div>
+
+  <!-- 8. 提出：進捗メモ -->
+  <div class="slide theme-content">
+    <div class="tag orange">提出物</div>
+    <h2>提出は「進捗メモ」だけ</h2>
+    <div class="guide" style="grid-template-columns: 1.3fr 1fr; align-items:start;">
+      <table class="key-table wrap compact" style="margin-top:0;">
+        <tr><th></th><th>進捗メモに書くこと（5 行）</th></tr>
+        <tr><td class="k" style="min-width:2rem;">1</td><td>作品名（仮で OK）</td></tr>
+        <tr><td class="k" style="min-width:2rem;">2</td><td>今日できたこと</td></tr>
+        <tr><td class="k" style="min-width:2rem;">3</td><td>次回やること</td></tr>
+        <tr><td class="k" style="min-width:2rem;">4</td><td>困っていること・先生に聞きたいこと（なければ「なし」）</td></tr>
+        <tr><td class="k" style="min-width:2rem;">5</td><td>メンバー全員の「今日やったこと」1 行ずつ</td></tr>
+        <tr><td class="k" style="min-width:2rem;">＋</td><td>作業中の画面の<strong>スクリーンショット 1 枚</strong>（Blender でも Unity でも可）</td></tr>
+      </table>
+      <div>
+        <div class="col-card">
+          <h3>出し方</h3>
+          <ul>
+            <li><strong>チームで 1 通</strong>。個人提出はない</li>
+            <li><strong>授業の終わり</strong>に提出する</li>
+            <li>評価は<strong>「出したか」のみ</strong>。内容の質は問わない</li>
+          </ul>
+        </div>
+        <div class="highlight-box" style="max-width:none; margin-top:0.6rem; padding:0.8rem 1.2rem;"><p>スクリーンショットは、作りかけの画面で OK</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. この先の予定 -->
+  <div class="slide theme-content">
+    <div class="tag green">予定</div>
+    <h2>この先の予定</h2>
+    <div class="roadmap" style="max-width:1100px;">
+      <div class="rm done"><div class="no">第10回</div><strong>構想</strong><span>構想をまとめる</span><span class="ok">済</span></div>
+      <div class="rm today"><div class="no">第11回</div><strong>構想発表・制作 ①（今日）</strong><span>構想を発表する。最初の試作を始める</span></div>
+      <div class="rm"><div class="no">第12回</div><strong>制作 ②</strong><span>最初の試作（最小ライン）を動かす</span></div>
+      <div class="rm"><div class="no">第13回</div><strong>制作 ③</strong><span>中間チェック。通して見せて、足していく</span></div>
+      <div class="rm"><div class="no">第14回</div><strong>制作 ④</strong><span>仕上げ・発表の準備</span></div>
+      <div class="rm opt"><div class="no">第15回</div><strong>発表</strong><span>作品を見せる・体験してもらう</span></div>
+    </div>
+    <div class="highlight-box wide" style="max-width:1100px; margin-top:1rem;">
+      <p>最後に出すものは、第10回のとおり 2 つ：<strong>パワーポイント（最新版）／作品</strong>。パワーポイントは、作りながら直して OK。最終提出は第15回</p>
+    </div>
+    <p class="small-note">第12〜14回は、制作の続き（進め方は今日と同じ）。提出は毎回、授業の終わりの「進捗メモ」だけ</p>
+  </div>
+
+  <!-- 10. まとめ -->
+  <div class="slide theme-content">
+    <div class="tag green">今日のまとめ</div>
+    <h2>第11回のまとめ</h2>
+    <div class="divider left"></div>
+    <ul style="max-width:1000px;">
+      <li>構想発表：チームで相談してから、各チーム 5 分。<strong>なぜその場所か</strong>／<strong>その場所がどう変わるか</strong>を話す</li>
+      <li>発表のあとは、<strong>分担して、最初の試作を作りはじめる</strong>。進め方は、各チームの自由</li>
+      <li>提出は、授業の終わりの<strong>「進捗メモ」</strong>だけ（チームで 1 通）</li>
+    </ul>
+    <div class="highlight-box wide" style="margin-top:0.8rem; max-width:1000px;">
+      <p>次回：第12回 <strong>総合制作②</strong>。最初に各チーム 1 分ほどで「今の状況」を共有してから、最初の試作（最小ライン）を動かす<br>プロジェクト・モデル・曲や音のファイルを持ってくる</p>
+    </div>
+  </div>
+
+</div><!-- #slideshow -->
+
+<div id="nav">
+  <button type="button" id="btn-prev">&#8592;</button>
+  <span id="slide-counter">1 / 10</span>
+  <button type="button" id="btn-next">&#8594;</button>
+</div>
+<div id="progress"></div>
+
+<script>
+const slides = document.querySelectorAll(".slide");
+let current = 0;
+function showSlide(n) {
+  slides[current].classList.remove("active");
+  current = Math.max(0, Math.min(n, slides.length - 1));
+  slides[current].classList.add("active");
+  document.getElementById("slide-counter").textContent = `${current + 1} / ${slides.length}`;
+  document.getElementById("btn-prev").disabled = current === 0;
+  document.getElementById("btn-next").disabled = current === slides.length - 1;
+  document.getElementById("progress").style.width = `${((current + 1) / slides.length) * 100}%`;
+}
+function changeSlide(dir) { showSlide(current + dir); }
+
+const prevButton = document.getElementById("btn-prev");
+const nextButton = document.getElementById("btn-next");
+prevButton.addEventListener("click", () => changeSlide(-1));
+nextButton.addEventListener("click", () => changeSlide(1));
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " ") changeSlide(1);
+  if (e.key === "ArrowLeft" || e.key === "ArrowUp") changeSlide(-1);
+  if (e.key === "Home") showSlide(0);
+  if (e.key === "End") showSlide(slides.length - 1);
+});
+let touchStartX = 0;
+document.addEventListener("touchstart", e => {
+  if (e.target.closest("#nav")) return;
+  touchStartX = e.changedTouches[0].clientX;
+});
+document.addEventListener("touchend", e => {
+  if (e.target.closest("#nav")) return;
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) changeSlide(diff > 0 ? 1 : -1);
+});
+showSlide(0);
+</script>
+</body>
+</html>
